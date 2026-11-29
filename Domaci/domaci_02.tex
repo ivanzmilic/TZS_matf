@@ -1,0 +1,96 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{graphicx}
+\usepackage{parskip}
+% Define paragraph spacing now:
+\setlength{\parskip}{6pt}
+% A bit smaller margins
+\usepackage[margin=1in]{geometry}
+
+\title{Drugi Doma\'{c}i zadatak}
+\author{TZS}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+U izradi doma\'{c}eg zadatka se mo\v{z}ete konsultovati medjusobno i sa mnom. Svaki doma\'{c}i koji predajete, medjutim, mora biti samostalno napisan. Kod (Python ili koji god jezik vam odgovara) nemojte predavati zajedno sa re\v{s}enjem. Ako postoji neki bag ili sli\v{c}no, po\v{s}aljite odvojeno, uz obja\v{s}njenje.
+
+\textbf{Rok za predaju ovog doma\'{c}eg zadatka je utorak 22.12.2026.}
+
+Cilj: ra\v{c}unanje jednostavnog spektra Sunca (bez spektralnih linija) na osnovu zadatog modela i pretpostavljenoj LTR. 
+
+Model atmosfere je dat kao tabela (FALC, sa kojim ste ve\'{c} radili): za svaku dubinu daje $T$, $p_g$, $p_e$ itd. Iz $T$ i $p$ dobijamo naseljenosti (Saha--Bolcman), iz njih neprozra\v{c}nost, zatim skalu $\tau_\lambda$ i, uz LTR, funkciju izvora i kona\v{c}no izlazni spektar. U ovom doma\'{c}em \'{c}emo pro\'{c}i kroz ovaj proces, za model FALC (\texttt{falc\_71.dat}). Pored kolona iz prvog doma\'{c}eg trebaju nam i:
+\begin{itemize}
+    \item[3:] Pritisak gasa $p_g$ u dyn\,cm$^{-2}$
+    \item[4:] Elektronski pritisak $p_e$ u dyn\,cm$^{-2}$ (samo za poredjenje, kao na ve\v{z}bama!)
+\end{itemize}
+
+\section*{Zadatak 1: Jedna\v{c}ina stanja}
+
+Na ve\v{z}bama smo re\v{s}ili jedna\v{c}inu stanja za \v{c}ist vodonik i u ve\'{c}em delu fotosfere dobili premalo elektrona. Na tim temperaturama elektrone uglavnom daju metali (setite se predavanja!). Dodajmo zato jedan metal, magnezijum ($A_\mathrm{Mg} = n_\mathrm{Mg}/n_\mathrm{H} = 4\cdot 10^{-5}$, $\chi = 7.65$\,eV, $U_\mathrm{I} = 1$, $U_\mathrm{II} = 2$). Mora\'{c}emo sada i njega nekako da uklju\v{c}imo u ra\v{c}unanje jedna\v{c}ine stanja. 
+
+Podsetnik na Sahinu jedna\v{c}inu:
+\begin{equation}
+    \frac{n_{\mathrm{II}}\, n_e}{n_\mathrm{I}} = 2\, \frac{U_\mathrm{II}}{U_\mathrm{I}} \left( \frac{2\pi m_e k T}{h^2} \right)^{3/2} e^{-\chi/kT},
+\end{equation}
+gde je za H: $U_\mathrm{I} = 2$, $U_\mathrm{II} = 1$, $\chi = 13.6$\,eV, a za H$^-$ je I = H$^-$, II = H, $U_{\mathrm{H}^-} = 1$, $\chi = 0.754$\,eV.
+
+\begin{itemize}
+    \item Zapi\v{s}ite sistem jedna\v{c}ina: Sahine jedna\v{c}ine za H/H$^+$ i Mg/Mg$^+$, $p_g = n_\mathrm{tot} kT$, odr\v{z}anje broja \v{c}estica i uslov da je plazma neutralna (ve\v{z}be). Re\v{s}ite ovaj sistem numeri\v{c}ki (npr. koriste\'{c}i numpy) na svim dubinama u modelu. Pomo\'{c}: obratite pa\v{z}nju na inicijalizaciju vrednosti!!!!!
+
+    \item Isplotujte $n_e(\log\tau_{500})$ za \v{c}ist vodonik (ve\v{z}be), za novo re\v{s}enje i iz modela ($n_e = p_e/kT$). Prodiskutujte razlike.
+
+    \item Pokazati da je Mg u fotosferi skoro potpuno jonizovan. Podesite zastupljenost Mg tako da se $n_e$ iz modela dobije sa \v{c}istim vodonikom i Mg. Mg ovde na neki na\v{c}in obra\v{c}unava zastupljenosti svih metala zajedno.
+\end{itemize}
+
+\section*{Zadatak 2: Neprozra\v{c}nost i skala opti\v{c}kih dubina}
+
+Da dobijete ukupnu neprozra\v{c}nost, sabiramo slede\'{c}e doprinose (predavanja 3 i 4). Sve je u cgs, dakle obratiti pa\v{z}nju na konverziju jedinica: $\nu$ u Hz, koncentracije u cm$^{-3}$, $p_e$ u dyn\,cm$^{-2}$, preseci u cm$^2$, neprozra\v{c}nosti $\kappa$ u cm$^{-1}$.
+\begin{itemize}
+    \item \textbf{H b-f}, nivoi $n = 1, \dots, 3$, sa Bolcmanovim naseljenostima i Kramersovim presekom ($g_\mathrm{bf} = 1$):
+    \begin{gather*}
+        \kappa = \sum_n n_n\, \sigma_n(\nu), \qquad n_n = n_{\mathrm{H}^0}\, \frac{2n^2}{2}\, e^{-E_n/kT}, \qquad E_n = 13.6\,\mathrm{eV}\left(1 - \frac{1}{n^2}\right),\\
+        \sigma_n = \frac{2.815\cdot 10^{29}}{n^5 \nu^3} \quad \mathrm{za} \quad \nu \ge \nu_n = \frac{3.288\cdot 10^{15}}{n^2},
+    \end{gather*}
+    gde je $n_{\mathrm{H}^0}$ koncentracija neutralnog vodonika.
+
+    \item \textbf{H f-f} ($g_\mathrm{ff} = 1$):
+    \begin{equation*}
+        \kappa = 3.69\cdot 10^{8}\, \frac{n_e\, n_p}{\sqrt{T}\, \nu^3}.
+    \end{equation*}
+
+    \item \textbf{H$^-$ b-f}, $\kappa = n_{\mathrm{H}^-}\, \sigma(\lambda)$, iz John (1988, A\&A 193, 189), za $0.125\,\mu\mathrm{m} < \lambda < \lambda_0 = 1.6419\,\mu$m ($\lambda$ u $\mu$m):
+    \begin{equation*}
+        \sigma = 10^{-18}\, \lambda^3 \left(\frac{1}{\lambda} - \frac{1}{\lambda_0}\right)^{3/2} \sum_{i=1}^{6} C_i \left(\frac{1}{\lambda} - \frac{1}{\lambda_0}\right)^{(i-1)/2},
+    \end{equation*}
+    $C_{1..6} = 152.519,\ 49.534,\ -118.858,\ 92.536,\ -34.194,\ 4.982$. Za $\lambda > \lambda_0$ je $\sigma = 0$.
+
+    \item \textbf{H$^-$ f-f}, iz Bell \& Berrington (1987) iz Gray (2005), pogl.\ 8, za $182\,\mathrm{nm} < \lambda < 15\,\mu$m (ve\'{c} uklju\v{c}uje stimulisanu emisiju):
+    \begin{equation*}
+        \kappa = 10^{-26}\, n_{\mathrm{H}^0}\, p_e\, 10^{f_0 + f_1 \log\theta + f_2 \log^2\theta}, \qquad \theta = 5040/T,
+    \end{equation*}
+    gde je, sa $L = \log\lambda$ ($\lambda$ u \AA):
+    \begin{align*}
+        f_0 &= -2.2763 - 1.6850\,L + 0.76661\,L^2 - 0.053346\,L^3,\\
+        f_1 &= 15.2827 - 9.2846\,L + 1.99381\,L^2 - 0.142631\,L^3,\\
+        f_2 &= -197.789 + 190.266\,L - 67.9775\,L^2 + 10.6913\,L^3 - 0.625151\,L^4.
+    \end{align*}
+
+\end{itemize}
+
+
+\begin{itemize}
+    \item Isplotujte $\chi_\lambda$ za $150\,\mathrm{nm} \le \lambda \le 5000\,\mathrm{nm}$, za svaki proces posebno i ukupno, na $\log\tau_{500} = 0$ i $\log\tau_{500} = -2$. Uporedite sa slikom sa predavanja 7 i sa Gray (2005), pogl.\ 8. \v{S}ta dominira u vidljivom, a \v{s}ta u infracrvenom delu spektra? Da li vidimo Balmerov skok? Odakle minimum na 1.6\,$\mu$m?
+
+    \item Izra\v{c}unajte $\tau_{500}(z) = \int_z^{z_\mathrm{max}} \chi_{500}\, dz'$ i uporedite sa $\tau_{500}$ iz modela, za obe vrednosti $A$. Da li se razlikuju i za\v{s}to?
+\end{itemize}
+
+\section*{Zadatak 3: Kontinualni spektar Sunca}
+
+Na isti na\v{c}in izra\v{c}unajte $\tau_\lambda(z)$ za $150$--$5000$\,nm (odaberite dovoljno fine korake da mo\v{z}emo da vidimo diskontiuitete) i, uz $S_\lambda = B_\lambda(T)$, izlazni intenzitet u centru diska, metodom kratkih karakteristika iz prvog doma\'{c}eg. Uporedite ga sa plotovima koje smo videli na \v{c}asu.
+
+\end{document}
