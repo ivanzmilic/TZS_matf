@@ -1,0 +1,68 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage[colorlinks=true]{hyperref}
+
+
+\title{TZS Ve\v{z}be: 7. Nedelja, 02/12/2026}
+\author{Jasmina Horvat, Ivan Mili\'{c}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Zadatak 1}
+
+Podsetimo se Milneovog problema: siva, polubeskona\v{c}na, plan-paralelna atmosfera u ravnote\v{z}i zra\v{c}enja:
+\begin{equation}
+\mu \frac{dI}{d\tau} = I - S, \qquad S = J = \frac{1}{2}\int_{-1}^{1} I(\mu)\, d\mu.
+\end{equation}
+Re\v{s}iti Milneov problem metodom diskretnih ordinata sa samo dva pravca: jednim izlaznim, $I^+(\tau) = I(\tau, \mu)$, i jednim ulaznim, $I^-(\tau) = I(\tau, -\mu)$. Umesto $\mu = 1$, uzeti $\mu = 1/\sqrt{3}$ (Gausova kvadratura sa po jednom ta\v{c}kom u svakoj polusferi).
+\begin{itemize}
+    \item Zapisati JPZ za oba pravca i izraziti $J$, $H$ i $K$ preko $I^+$ i $I^-$. Pokazati da je $H = \mathrm{const}$. Koliko je $K/J$?
+    \item Uz grani\v{c}ni uslov $I^-(0) = 0$, na\'{c}i $S(\tau)$ i $T(\tau)$. Uporediti sa \v{S}varc\v{s}ild-\v{S}usterovim i Eddingtonovim re\v{s}enjem, kao i sa ta\v{c}nim (Hopfovim) re\v{s}enjem, za koje je $q(0) = 1/\sqrt{3}$ i $q(\infty) \approx 0.710$.
+    \item Ponoviti ra\v{c}un za $\mu = 1$. Za\v{s}to je $\mu = 1/\sqrt{3}$ mnogo bolji izbor?
+    \item Iz dobijene funkcije izvora i formalnog re\v{s}enja na\'{c}i potamnjenje ka rubu, $I(0,\mu)/I(0,1)$, i uporediti ga sa Eddingtonovim re\v{s}enjem i sa posmatranjima (predavanje 6).
+\end{itemize}
+
+\section*{Zadatak 2}
+
+Neprozra\v{c}nost usled fotojonizacije (b-f prelaza) atoma vodonika sa nivoa $n$ je (kao u drugom doma\'{c}em: Kramersov presek, $g_\mathrm{bf} = 1$, cgs jedinice):
+\begin{equation}
+\kappa_n(\nu) = n_n\, \sigma_n(\nu), \qquad \sigma_n = \frac{2.815\cdot 10^{29}}{n^5 \nu^3} \quad \mathrm{za} \quad \nu \ge \nu_n = \frac{3.288\cdot 10^{15}}{n^2},
+\end{equation}
+gde su naseljenosti nivoa date Bolcmanovom raspodelom, $n_n = n_{\mathrm{H}^0}\, \frac{2n^2}{2}\, e^{-E_n/kT}$, $E_n = 13.6\,\mathrm{eV}\left(1 - 1/n^2\right)$.
+
+Neka je temperatura $T = 5500$\,K i neka je jedini izvor neprozra\v{c}nosti b-f apsorpcija vodonika.
+\begin{itemize}
+    \item Izra\v{c}unati neprozra\v{c}nost po atomu neutralnog vodonika, $\kappa/n_{\mathrm{H}^0}$, neposredno levo od (tj.\ na talasnim du\v{z}inama neznatno kra\'{c}im od) granice Lajmanovog ($\lambda_1 = 91.2$\,nm), Balmerovog ($\lambda_2 = 364.7$\,nm) i Pa\v{s}enovog ($\lambda_3 = 820.6$\,nm) kontinuuma. Za svaku granicu uzeti u obzir samo nivo kome ta granica pripada. Kada je to opravdano?
+    \item Izra\v{c}unati odnose ove tri neprozra\v{c}nosti. 
+    \item Pokazati da se odnos neprozra\v{c}nosti direktno prevodi u odnos opti\v{c}kih dubina (pretpostaviti da je temperatura konstantna sa dubinom). Ako je na nekoj geometrijskoj dubini, levo od Pa\v{s}enove granice, $\tau = 1$, kolike su na istoj dubini opti\v{c}ke dubine levo od Balmerove i Lajmanove granice? \v{S}ta to zna\v{c}i za slojeve atmosfere koje ``vidimo'' u ova tri kontinuuma?
+    \item Ako je atmosfera izotermna, sa skalom visina $H \approx 165$\,km (prve ve\v{z}be), koliko su visinski razmaknuti slojevi u kojima je $\tau = 1$ u ova tri kontinuuma?
+\end{itemize}
+
+\section*{Zadatak 3}
+
+Pokazati da duboko u atmosferi ($\tau \gg 1$) za intenzitet zra\v{c}enja va\v{z}i (tzv.\ difuziona aproksimacija):
+\begin{equation}
+I(\tau, \mu) \approx S(\tau) + \mu \frac{dS}{d\tau}.
+\end{equation}
+Pomo\'{c}: krenuti od formalnog re\v{s}enja i razviti $S(t)$ u Tejlorov red oko $\tau$.
+
+Izra\v{c}unati $J$, $H$ i $K$. Pokazati da je $K = J/3$, tj.\ da je Eddingtonova aproksimacija duboko u atmosferi ta\v{c}na.
+
+
+\section*{Zadatak 4}
+
+Sun\v{c}eva korona je potpuno jonizovana plazma temperature $T \approx 10^6$\,K. Tipi\v{c}na koncentracija elektrona u bazi korone je $n_0 \approx 10^9$\,cm$^{-3}$ ($10^{15}$\,m$^{-3}$). U vidljivom delu spektra, neprozra\v{c}nost korone poti\v{c}e od Tomsonovog rasejanja na slobodnim elektronima:
+\begin{equation}
+\chi = n_e\, \sigma_T, \qquad \sigma_T = 6.65\cdot 10^{-25}\,\mathrm{cm}^2.
+\end{equation}
+\begin{itemize}
+    \item Gruba procena: kolika je opti\v{c}ka dubina korone du\v{z} linije vida koja prolazi neposredno iznad Sun\v{c}evog ruba, ako je korona homogena, a du\v{z}ina puta kroz nju reda veli\v{c}ine polupre\v{c}nika Sunca? Koliki put kroz ovakvu koronu bi svetlost morala da predje da bi bilo $\tau = 1$?
+    \item Korona rasejava zra\v{c}enje fotosfere. Proceniti odnos sjaja korone i sjaja Sun\v{c}evog diska. Za\v{s}to koronu u vidljivom delu spektra vidimo samo za vreme totalnog pomra\v{c}enja Sunca ili pomo\'{c}u koronagrafa? Pomo\'{c}: uzeti da je funkcija izvora u koroni pribli\v{z}no jednaka intenzitetu diska. Za nekoliko nedelja \'{c}emo videti za\v{s}to je to ta\v{c}no.
+    \item Za\v{s}to je opravdano zanemariti sve druge izvore neprozra\v{c}nosti? Spektar tzv.\ K-korone (zra\v{c}enje fotosfere rasejano na elektronima) ima isti oblik kao spektar fotosfere, ali bez apsorpcionih linija. Za\v{s}to?
+\end{itemize}
+
+\end{document}
